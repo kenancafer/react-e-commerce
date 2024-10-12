@@ -25,7 +25,7 @@ const Navbar = () => {
           {/* Search Bar and User Account and Cart */}
           <div className="flex items-center space-x-14">
             {/* Search Bar */}
-            <div className={"flex justify-center items-center"}>
+            <div className={"flex justify-center hidden sm:block items-center"}>
               <div className="flex bg-gray-500 rounded-lg overflow-hidden ">
                 <input
                   type="text"
@@ -92,7 +92,7 @@ const Navbar = () => {
           </a>
         </div>
       </div>
-      <div className=" hidden md:block">
+      <div className=" hidden md:block my-2">
         <div className="container md:px-5 mt-2 flex justify-between items-center mx-auto space-x-6">
           <div className="flex items-center md:text-sm space-x-2">
             <BsBoxSeam className="w-10 h-10 lg:w-5 md:h-5" />
