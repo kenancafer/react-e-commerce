@@ -43,7 +43,7 @@ const Product = () => {
   };
   return (
     <>
-      <div className="container w-full mx-auto flex flex-wrap justify-center my-2 gap-2">
+      <div className="container max-w-screen-xl mx-auto flex flex-wrap justify-center gap-3 p-4">
         {products.map((product) => (
           <ImageCard
             key={product.id}
