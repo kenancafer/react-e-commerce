@@ -56,7 +56,7 @@ const products = [
   },
 ];
 
-const Bestseller = () => {
+const BestSeller = () => {
   return (
     <>
       <h4 className="text-center m-4 font-bold">ÇOK SATANLAR</h4>
@@ -75,4 +75,4 @@ const Bestseller = () => {
   );
 };
 
-export default Bestseller;
+export default BestSeller;

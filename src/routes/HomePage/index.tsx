@@ -1,8 +1,8 @@
 import headerPicture from "../../assets/images/homepage-pic.jpeg";
 // import footerPic from "../../assets/images/LOGO_Beyaz.png";
 import homePageBottomPic from "../../assets/images/homepage-bottom.png";
-import Bestseller from "./sections/BestSeller";
-import Product from "./sections/Product";
+
+import { Footer, Product, BestSeller } from "../../root";
 const HomePage = () => {
   return (
     <>
@@ -11,7 +11,7 @@ const HomePage = () => {
         <img src={headerPicture} className="w-full" alt="" />
       </div>
       <Product />
-      <Bestseller />
+      <BestSeller />
       <div className="relative group">
         <img src={homePageBottomPic} className="w-full " alt="" />
         {/* <img
@@ -20,6 +20,7 @@ const HomePage = () => {
           className="w-[360px] h-[72] absolute top-40 bottom-50 left-60 right-0"
           // className="absolute "
         /> */}
+        <Footer />
       </div>
     </>
   );

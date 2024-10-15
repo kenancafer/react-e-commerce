@@ -7,7 +7,7 @@ interface ImageCardProps {
 
 const ImageCard: React.FC<ImageCardProps> = ({ imageUrl, title, onClick }) => {
   return (
-    <div className="relative group">
+    <div className=" relative group ">
       {/* Fotoğraf */}
       <img
         src={imageUrl}
@@ -15,7 +15,7 @@ const ImageCard: React.FC<ImageCardProps> = ({ imageUrl, title, onClick }) => {
         className="w-[329px] h-[150px]  object-cover rounded-lg"
       />
       {/* Üstte Yazı */}
-      <div className="absolute  top-0 left-50 right-10 bottom-10 flex items-center justify-center font-bold transition-opacity duration-300">
+      <div className="absolute top-0 left-50 right-10 bottom-10 flex items-center justify-center font-bold transition-opacity duration-300">
         <strong className="text-gray text-lg ">{title}</strong>
       </div>
       {/* İncele Butonu */}
