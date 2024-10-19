@@ -7,21 +7,31 @@ const HomePage = () => {
   return (
     <>
       {/*top image section*/}
-      <div>
-        <img src={headerPicture} className="w-full" alt="" />
+      <div className="w-full h-[50vh] sm:h-full">
+        <img
+          src={headerPicture}
+          className="w-full h-full object-cover object-center "
+          alt=""
+        />
       </div>
       <Product />
       <BestSeller />
-      <div className="relative group">
-        <img src={homePageBottomPic} className="w-full " alt="" />
-        {/* <img
+      {/* <div className="relative group"> */}
+      <div className="w-full h-[50vh]">
+        <img
+          src={homePageBottomPic}
+          className=" w-full h-full object-cover object-right"
+          alt=""
+        />
+      </div>
+      {/* <img
           src={footerPic}
           alt=""
           className="w-[360px] h-[72] absolute top-40 bottom-50 left-60 right-0"
           // className="absolute "
         /> */}
-        <Footer />
-      </div>
+      <Footer />
+      {/* </div> */}
     </>
   );
 };
