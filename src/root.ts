@@ -1,4 +1,9 @@
 export { default as HomePage } from "./routes/HomePage/index";
-export { default as Footer } from "./components/Footer/index";
-export { default as Product } from "./routes/HomePage/sections/Product";
-export { default as BestSeller } from "./routes/HomePage/sections/BestSeller";
+export { default as ProteinPage } from "./routes/ProteinPage/index";
+export { default as VitaminsPage } from "./routes/VitaminsPage/index";
+export { default as SportsFoodPage } from "./routes/SportsFoodPage/index";
+export { default as HealthPage } from "./routes/HealthPage/index";
+export { default as FoodPage } from "./routes/FoodPage/index";
+export { default as AllProductPage } from "./routes/AllProductPage/index";
+export { default as ContactPage } from "./routes/ContactPage/index";
+export { default as AboutUs } from "./routes/AboutUs/index";
