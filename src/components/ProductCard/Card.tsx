@@ -1,9 +1,11 @@
+import { FaRegStar, FaStar } from "react-icons/fa";
+
 interface CardProps {
   name: string;
   image: string;
   description: string;
   comment: string;
-  stars: string;
+  rate: number;
   price: number;
   discountedPrice?: number;
 }
@@ -12,7 +14,7 @@ const Card: React.FC<CardProps> = ({
   image,
   description,
   comment,
-  stars,
+  rate,
   discountedPrice,
   price,
 }) => {
@@ -23,10 +25,22 @@ const Card: React.FC<CardProps> = ({
         <div className="text-[16px] mb-2 font-semibold">{name}</div>
         <p className="text-gray-700 font-medium text-[11px]">{description}</p>
         <span>{comment}</span>
-        <div>{stars}</div>
-        <span className="font-semibold text-lg text-gray-800">
-          {price.toFixed(2)} {discountedPrice} TL
-        </span>
+        <div>
+          <div className="flex my-2">
+            {Array.from({ length: 5 }, (_, index) => (
+              <span key={index}>
+                {index < rate ? (
+                  <FaStar className="text-yellow-500" />
+                ) : (
+                  <FaRegStar className="text-gray-300" />
+                )}
+              </span>
+            ))}
+          </div>
+          <span className="font-semibold text-lg text-gray-800">
+            {price.toFixed(2)} {discountedPrice} TL
+          </span>
+        </div>
       </div>
     </div>
   );
