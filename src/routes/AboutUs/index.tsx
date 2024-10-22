@@ -1,5 +1,17 @@
+import Comments from "./sections/comments";
+import HeaderText from "./sections/headerText";
+import Pagination from "./sections/Pagination";
+import Sertificates from "./sections/sertificates";
+
 const Index = () => {
-  return <div>Hakkımızda</div>;
+  return (
+    <>
+      <HeaderText />
+      <Sertificates />
+      <Comments />
+      <Pagination />
+    </>
+  );
 };
 
 export default Index;
