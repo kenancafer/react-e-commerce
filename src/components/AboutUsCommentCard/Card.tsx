@@ -15,7 +15,7 @@ const Card: React.FC<Comment> = ({
   commentTitle,
 }) => {
   return (
-    <div className="p-4  rounded shadow-lg bg-gray-100 my-10">
+    <div className="p-4 rounded shadow-lg bg-gray-100 my-10">
       <div className="flex items-center mb-2">
         <div className="flex">
           <div className="mx-3 flex items-center">

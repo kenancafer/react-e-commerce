@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Card from "../../../components/ProductCard/Card";
 const products = [
   {
@@ -74,15 +75,16 @@ const BestSeller = () => {
       <h4 className="text-center m-4 font-bold">ÇOK SATANLAR</h4>
       <div className="container mx-auto justify-center my-2 flex flex-wrap gap-6 ">
         {products.map((product) => (
-          <Card
-            key={product.id}
-            name={product.name}
-            image={product.imageUrl}
-            description={product.desc}
-            price={product.price}
-            comment={""}
-            rate={product.rate}
-          />
+          <Link key={product.id} to={`#`}>
+            <Card
+              name={product.name}
+              image={product.imageUrl}
+              description={product.desc}
+              price={product.price}
+              comment={""}
+              rate={product.rate}
+            />
+          </Link>
         ))}
       </div>
     </>
