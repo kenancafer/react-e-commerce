@@ -1,30 +1,36 @@
 import { Link } from "react-router-dom";
 import footerPic from "../../assets/images/LOGO_Beyaz.png";
-import { FiPlus } from "react-icons/fi";
+import { FiPlus, FiMinus } from "react-icons/fi";
+import { useState } from "react";
 
 const Index = () => {
-  // const [isOpen, setIsOpen] = useState(false);
-  // const toggleBtn = () => {
-  //   setIsOpen(!toggleBtn);
-  // };
+  const [openSection, setOpenSection] = useState<string | null>(null);
+
+  const toggleSection = (section: string) => {
+    setOpenSection(openSection === section ? null : section);
+  };
   return (
     <>
-      <div className=" bg-custom-bg text-white flex">
-        <div className=" container mx-auto justify-center max-w-screen-xl mt-10">
+      <div className="bg-custom-bg text-white flex">
+        <div className="container mx-auto justify-center max-w-screen-xl mt-10">
           <div className="grid md:grid-cols-3">
+            {/* OJS NUTRITION */}
             <div>
-              <img src={footerPic} alt="" />
+              <img src={footerPic} alt="OJS Nutrition" />
               <div
-                className={`md:hidden my-2
-                   flex items-center cursor-pointer`}
+                onClick={() => toggleSection("nutrition")}
+                className="md:hidden my-2 flex items-center cursor-pointer"
               >
-                <FiPlus />
-                OJS NUTRITION
+                {openSection === "nutrition" ? <FiMinus /> : <FiPlus />}
+                <span className="ml-2">OJS NUTRITION</span>
               </div>
-
-              <ul className="my-4 text-custom-gray font-normal hidden md:block">
+              <ul
+                className={`my-4 text-custom-gray font-normal ${
+                  openSection === "nutrition" ? "block" : "hidden"
+                } md:block`}
+              >
                 <li>
-                  <Link to="/Contact">iletişim</Link>
+                  <Link to="/Contact">İletişim</Link>
                 </li>
                 <li>
                   <Link to="/AboutUs">Hakkımızda</Link>
@@ -52,14 +58,21 @@ const Index = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Kategoriler */}
             <div>
-              <div className="mb-4 md:mb-0">
-                <span className="flex items-center cursor-pointer">
-                  <FiPlus className="md:hidden" />
-                  Kategoriler
-                </span>
+              <div
+                onClick={() => toggleSection("categories")}
+                className="md:hidden my-2 flex items-center cursor-pointer"
+              >
+                {openSection === "categories" ? <FiMinus /> : <FiPlus />}
+                <span className="ml-2 ">Kategoriler</span>
               </div>
-              <ul className="my-2 text-custom-gray font-normal hidden md:block">
+              <ul
+                className={`my-4 text-custom-gray font-normal ${
+                  openSection === "categories" ? "block" : "hidden"
+                } md:block`}
+              >
                 <li>
                   <a href="/Protein">Protein</a>
                 </li>
@@ -75,7 +88,6 @@ const Index = () => {
                 <li>
                   <a href="/Vitamins">Vitamin</a>
                 </li>
-
                 <li>
                   <a href="/AllProduct">Tüm Ürünler</a>
                 </li>
@@ -87,15 +99,21 @@ const Index = () => {
                 </li>
               </ul>
             </div>
+
+            {/* Popüler Ürünler */}
             <div>
-              <span
-                className="flex items-center cursor-pointer"
-                // onClick={toggleBtn}
+              <div
+                onClick={() => toggleSection("popularProducts")}
+                className="md:hidden my-2 flex items-center cursor-pointer"
               >
-                <FiPlus className="md:hidden" />
-                Popüler Ürünler
-              </span>
-              <ul className="my-2 text-custom-gray font-normal hidden md:block">
+                {openSection === "popularProducts" ? <FiMinus /> : <FiPlus />}
+                <span className="ml-2">Popüler Ürünler</span>
+              </div>
+              <ul
+                className={`my-4 text-custom-gray font-normal ${
+                  openSection === "popularProducts" ? "block" : "hidden"
+                } md:block`}
+              >
                 <li>
                   <a href="#">Whey Protein</a>
                 </li>
