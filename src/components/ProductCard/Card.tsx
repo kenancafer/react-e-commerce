@@ -23,7 +23,7 @@ const Card: React.FC<CardProps> = ({
       <img className="h-[148px] object-cover" src={image} alt={name} />
       <div className="px-6 py-4">
         <div className="text-[16px] mb-2 font-semibold">{name}</div>
-        <p className="text-gray-700 font-medium text-[11px]">{description}</p>
+        <p className="text-gray-700 font-medium text-[12px]">{description}</p>
         <span>{comment}</span>
         <div>
           <div className="flex my-2">

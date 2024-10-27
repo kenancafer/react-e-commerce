@@ -11,8 +11,8 @@ const Index = () => {
   };
   return (
     <>
-      <div className="bg-custom-bg text-white flex">
-        <div className="container mx-auto justify-center max-w-screen-xl mt-10">
+      <div className="bg-custom-bg text-white flex p-4 md:p-0">
+        <div className="container  mx-auto justify-center max-w-screen-xl mt-10">
           <div className="grid md:grid-cols-3">
             {/* OJS NUTRITION */}
             <div>
@@ -144,7 +144,7 @@ const Index = () => {
               </ul>
             </div>
           </div>
-          <div className="mt-5">
+          <div className="mt-5 ">
             <span className="text-custom-gray">
               Copyright © - Tüm Hakları Saklıdır.
             </span>
