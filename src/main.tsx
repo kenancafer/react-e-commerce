@@ -13,6 +13,7 @@ import {
   AllProductPage,
   ContactPage,
   AboutUs,
+  ProductDetail,
 } from "./root";
 import ErrorPage from "./routes/ErrorPage";
 
@@ -57,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: "/AboutUs",
         element: <AboutUs />,
+      },
+      {
+        path: "/ProductDetail",
+        element: <ProductDetail />,
       },
     ],
   },

@@ -1,11 +1,20 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 interface ImageCardProps {
   imageUrl: string;
   title: string;
-  onClick: () => void;
+  reviewLink: string;
 }
 
-const ImageCard: React.FC<ImageCardProps> = ({ imageUrl, title, onClick }) => {
+const ImageCard: React.FC<ImageCardProps> = ({
+  imageUrl,
+  title,
+  reviewLink,
+}) => {
+  const navigate = useNavigate();
+  const handleReviewClick = () => {
+    navigate(reviewLink); // İnceleme sayfasına yönlendir
+  };
   return (
     <div className=" relative group ">
       {/* Fotoğraf */}
@@ -15,15 +24,15 @@ const ImageCard: React.FC<ImageCardProps> = ({ imageUrl, title, onClick }) => {
         className="w-[329px] h-[150px]  object-cover rounded-lg"
       />
       {/* Üstte Yazı */}
-      <div className="absolute top-0 left-50 right-10 bottom-10 flex items-center justify-center font-bold transition-opacity duration-300">
-        <strong className="text-gray text-lg ">{title}</strong>
+      <div className="absolute top-10 right-10">
+        <p className="font-black text-2xl">{title}</p>
       </div>
       {/* İncele Butonu */}
       <button
-        onClick={onClick}
-        className="absolute bottom-4 right-12 transform -translate-x-1/6 bg-gray-900 text-white font-bold px-10 py-2 rounded-lg transition duration-300 hover:bg-gray-700"
+        onClick={handleReviewClick}
+        className="absolute top-[100px] left-[175px] bg-black text-white font-black px-10 py-2 rounded-lg transition duration-300 hover:bg-gray-900"
       >
-        İncele
+        İNCELE
       </button>
     </div>
   );
