@@ -6,7 +6,7 @@ const BottomText = () => {
       <div className="bg-custom-bg text-white flex ">
         <div className="container mx-auto justify-center max-w-screen-xl">
           <div className="grid grid-cols-1 md:grid-cols-2 my-4  mb-100 ">
-            <div>
+            <div className="p-4 md:p-0">
               <div className="flex text-yellow-400 my-5 items-center">
                 <IoStar />
                 <IoStar />
@@ -21,7 +21,7 @@ const BottomText = () => {
                 <br /> MEMNUNİYET GARANTİSİ
               </span>
             </div>
-            <div className="mt-10">
+            <div className="mt-10 p-4 md:p-0">
               <span className=" font-light text-lg md:text-2xl leading-[37.5px] ">
                 200.000'den fazla ürün yorumumuza dayanarak,
                 <br /> ürünlerimizi seveceğinize eminiz. Eğer herhangi
