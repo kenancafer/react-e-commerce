@@ -1,3 +1,5 @@
+import { FaRegStar, FaStar } from "react-icons/fa";
+
 interface CardProps {
   name: string;
   image: string;
@@ -16,7 +18,7 @@ const Card: React.FC<CardProps> = ({
   discountedPrice,
   price,
 }) => {
-  const stars = Math.round(rating);
+  const rate = Math.round(rating);
 
   return (
     <div className=" bg-white container w-[400px]">
@@ -29,9 +31,16 @@ const Card: React.FC<CardProps> = ({
         <div className="text-[16px] mb-2 font-semibold">{name}</div>
         <p className="text-gray-700 font-medium text-[11px]">{description}</p>
         <div className="">{comment}</div>
-        <div className="flex items-center">
-          <div>{"★".repeat(stars) + "☆".repeat(5 - stars)}</div>
-          {/* Yıldızları göster */}
+        <div className="flex items-center ">
+          {Array.from({ length: 5 }, (_, index) => (
+            <span key={index}>
+              {index < rate ? (
+                <FaStar className="text-yellow-500" />
+              ) : (
+                <FaRegStar className="text-gray-300" />
+              )}
+            </span>
+          ))}
         </div>
         <span className="font-semibold text-lg text-gray-800">
           {price.toFixed(2)} {discountedPrice} TL
