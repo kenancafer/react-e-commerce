@@ -9,7 +9,7 @@ const Sertificates = () => {
   return (
     <div className="container mx-auto max-w-screen-xl my-100">
       <h3 className="font-bold text-3xl my-5">Sertifikalarımız</h3>
-      <div className="flex">
+      <div className="flex flex-wrap ">
         {imageList.map((image, index) => (
           <img src={image} key={index} alt="" />
         ))}
