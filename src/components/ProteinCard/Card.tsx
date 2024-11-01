@@ -43,7 +43,8 @@ const Card: React.FC<CardProps> = ({
           ))}
         </div>
         <span className="font-semibold text-lg text-gray-800">
-          {price.toFixed(2)} {discountedPrice} TL
+          {price.toFixed(2)} TL{" "}
+          <span className="text-red-600 line-through">{discountedPrice}</span>
         </span>
       </div>
     </div>

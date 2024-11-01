@@ -15,6 +15,8 @@ const ImageCard: React.FC<ImageCardProps> = ({
   const handleReviewClick = () => {
     navigate(reviewLink); // İnceleme sayfasına yönlendir
   };
+  const titleArray = title.split(" ");
+
   return (
     <div className=" relative group ">
       {/* Fotoğraf */}
@@ -24,8 +26,12 @@ const ImageCard: React.FC<ImageCardProps> = ({
         className="w-[329px] h-[150px]  object-cover rounded-lg"
       />
       {/* Üstte Yazı */}
-      <div className="absolute top-10 right-10">
-        <p className="font-black text-2xl">{title}</p>
+      <div className="absolute top-8 right-10">
+        {titleArray.map((word, index) => (
+          <span key={index} className="block font-black text-2xl text-right">
+            {word}
+          </span>
+        ))}
       </div>
       {/* İncele Butonu */}
       <button

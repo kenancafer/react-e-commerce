@@ -8,3 +8,4 @@ export { default as AllProductPage } from "./routes/AllProductPage/index";
 export { default as ContactPage } from "./routes/ContactPage/index";
 export { default as AboutUs } from "./routes/AboutUs/index";
 export { default as ProductDetail } from "./routes/ProductDetails/index";
+export { default as AskedQuestion } from "./routes/S.S.S/index";

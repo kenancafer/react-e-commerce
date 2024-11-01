@@ -49,8 +49,9 @@ const Product = () => {
   return (
     <>
       <div className="container max-w-screen-xl mx-auto flex flex-wrap justify-center gap-3 p-4">
-        {products.map((product) => (
+        {products.map((product, index) => (
           <ImageCard
+            key={index}
             imageUrl={product.imageUrl}
             title={product.title}
             reviewLink={product.to}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { BsCaretDownFill } from "react-icons/bs";
 import { FaUser } from "react-icons/fa";
 
 const UserMenu = () => {
@@ -14,6 +15,7 @@ const UserMenu = () => {
       >
         <FaUser size={30} className="text-gray-600" />
         <span className="ml-2 text-gray-600">HESAP</span>
+        <BsCaretDownFill size={20} className="mx-2" />
       </button>
 
       {/* Dropdown Menü */}
@@ -29,13 +31,13 @@ const UserMenu = () => {
             href="#"
             className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
           >
-            Ayarlar
+            Giriş Yap
           </a>
           <a
             href="#"
             className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
           >
-            Çıkış
+            Hesap Bilgileri
           </a>
         </div>
       )}

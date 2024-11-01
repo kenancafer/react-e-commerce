@@ -1,7 +1,14 @@
+import Comments from "../../components/Comments/comments";
+import { BestSeller } from "../HomePage/root";
+import MenuDropdown from "./sections/Drowdown";
+import IconSide from "./sections/IconSide";
+import IncreaseDecreaseBtn from "./sections/IncreaseDecreaseBtn";
+import LastSeenProducts from "./sections/LastSeenProducts";
+
 const Index = () => {
   return (
     <>
-      <div className="max-w-screen-xl mx-auto">
+      <div className="max-w-screen-lg mx-auto">
         <div className="grid grid-cols-12 p-4 gap-4 ">
           <div className="col-span-6">
             <img
@@ -17,15 +24,22 @@ const Index = () => {
             </div>
             <div>
               <h3>Aroma:</h3>
-              <div>
-                <button>asd</button>
-                <button>asd</button>
-                <button>asd</button>
-                <button>asdasd</button>
-              </div>
+              <div>seçenekler burada olacak</div>
+              <h3>boyut:</h3>
+              <div>boyut burada olacak</div>
             </div>
+            <div className="flex justify-between my-4">
+              <span className="text-3xl font-bold">349 TL</span>
+              <span className="text-lg">34.31TL bölü Servis</span>
+            </div>
+            <IncreaseDecreaseBtn />
+            <IconSide />
+            <MenuDropdown />
           </div>
         </div>
+        <LastSeenProducts />
+        <Comments />
+        <BestSeller />
       </div>
     </>
   );

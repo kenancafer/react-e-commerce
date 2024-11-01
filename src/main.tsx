@@ -14,6 +14,7 @@ import {
   ContactPage,
   AboutUs,
   ProductDetail,
+  AskedQuestion,
 } from "./root";
 import ErrorPage from "./routes/ErrorPage";
 
@@ -62,6 +63,10 @@ const router = createBrowserRouter([
       {
         path: "/ProductDetail",
         element: <ProductDetail />,
+      },
+      {
+        path: "/AskedQuestion",
+        element: <AskedQuestion />,
       },
     ],
   },

@@ -36,7 +36,7 @@ const Index = () => {
                   <Link to="/AboutUs">Hakkımızda</Link>
                 </li>
                 <li>
-                  <Link to="#">Sıkça Sorulan Sorular</Link>
+                  <Link to="/AskedQuestion">Sıkça Sorulan Sorular</Link>
                 </li>
                 <li>
                   <Link to="#">KVKK</Link>
@@ -63,10 +63,14 @@ const Index = () => {
             <div>
               <div
                 onClick={() => toggleSection("categories")}
-                className="md:hidden my-2 flex items-center cursor-pointer"
+                className="my-2 flex items-center cursor-pointer md:cursor-default"
               >
-                {openSection === "categories" ? <FiMinus /> : <FiPlus />}
-                <span className="ml-2 ">Kategoriler</span>
+                {openSection === "categories" ? (
+                  <FiMinus className="md:hidden" />
+                ) : (
+                  <FiPlus className="md:hidden" />
+                )}
+                <div className="ml-2 md:ml-0">Kategoriler</div>
               </div>
               <ul
                 className={`my-4 text-custom-gray font-normal ${
@@ -74,28 +78,28 @@ const Index = () => {
                 } md:block`}
               >
                 <li>
-                  <a href="/Protein">Protein</a>
+                  <Link to="/Protein">Protein</Link>
                 </li>
                 <li>
-                  <a href="/SportsFood">Spor Gıdaları</a>
+                  <Link to="/SportsFood">Spor Gıdaları</Link>
                 </li>
                 <li>
-                  <a href="/Health">Sağlık</a>
+                  <Link to="/Health">Sağlık</Link>
                 </li>
                 <li>
-                  <a href="/Food">Gıda</a>
+                  <Link to="/Food">Gıda</Link>
                 </li>
                 <li>
-                  <a href="/Vitamins">Vitamin</a>
+                  <Link to="/Vitamins">Vitamin</Link>
                 </li>
                 <li>
-                  <a href="/AllProduct">Tüm Ürünler</a>
+                  <Link to="/AllProduct">Tüm Ürünler</Link>
                 </li>
                 <li>
-                  <a href="#">Paketler</a>
+                  <Link to="#">Paketler</Link>
                 </li>
                 <li>
-                  <a href="#">Lansmana Özel Fırsatlar</a>
+                  <Link to="#">Lansmana Özel Fırsatlar</Link>
                 </li>
               </ul>
             </div>
@@ -104,10 +108,14 @@ const Index = () => {
             <div>
               <div
                 onClick={() => toggleSection("popularProducts")}
-                className="md:hidden my-2 flex items-center cursor-pointer"
+                className=" my-2 flex items-center cursor-pointer md:cursor-default"
               >
-                {openSection === "popularProducts" ? <FiMinus /> : <FiPlus />}
-                <span className="ml-2">Popüler Ürünler</span>
+                {openSection === "popularProducts" ? (
+                  <FiMinus className="md:hidden" />
+                ) : (
+                  <FiPlus className="md:hidden" />
+                )}
+                <span className="ml-2 md:ml-0">Popüler Ürünler</span>
               </div>
               <ul
                 className={`my-4 text-custom-gray font-normal ${
