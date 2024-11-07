@@ -15,8 +15,13 @@ import {
   AboutUs,
   ProductDetail,
   AskedQuestion,
+  LoginRegister,
+  AccountInformation,
 } from "./root";
 import ErrorPage from "./routes/ErrorPage";
+import { fetchBestSellers } from "./routes/HomePage/loader";
+import { fetchAllProduct } from "./routes/AllProductPage/loader";
+import { fetchProductDetails } from "./routes/ProductDetails/loader";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +32,7 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <HomePage />,
+        loader: fetchBestSellers,
       },
       {
         path: "/Protein",
@@ -51,6 +57,7 @@ const router = createBrowserRouter([
       {
         path: "/AllProduct",
         element: <AllProductPage />,
+        loader: fetchAllProduct,
       },
       {
         path: "/Contact",
@@ -61,12 +68,21 @@ const router = createBrowserRouter([
         element: <AboutUs />,
       },
       {
-        path: "/ProductDetail",
+        path: "/products/:slug",
         element: <ProductDetail />,
+        loader: fetchProductDetails,
       },
       {
         path: "/AskedQuestion",
         element: <AskedQuestion />,
+      },
+      {
+        path: "/LoginRegister",
+        element: <LoginRegister />,
+      },
+      {
+        path: "/AccountInformation",
+        element: <AccountInformation />,
       },
     ],
   },
