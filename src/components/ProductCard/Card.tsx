@@ -4,43 +4,71 @@ interface CardProps {
   name: string;
   image: string;
   description: string;
-  comment: string;
+  comment?: number | string;
   rate: number;
   price: number;
-  discountedPrice?: number;
+  discountedPrice?: number | null;
+  discountPercentage?: number | null;
 }
+
 const Card: React.FC<CardProps> = ({
   name,
   image,
   description,
   comment,
   rate,
-  discountedPrice,
   price,
+  discountedPrice,
+  discountPercentage,
 }) => {
   return (
-    <div className=" bg-white rounded-lg w-[148px]">
-      <img className="h-[148px] object-cover" src={image} alt={name} />
-      <div className="px-6 py-4">
-        <div className="text-[16px] mb-2 font-semibold">{name}</div>
-        <p className="text-gray-700 font-medium text-[12px]">{description}</p>
-        <span>{comment}</span>
-        <div>
-          <div className="flex my-2">
-            {Array.from({ length: 5 }, (_, index) => (
-              <span key={index}>
-                {index < rate ? (
-                  <FaStar className="text-yellow-500" />
-                ) : (
-                  <FaRegStar className="text-gray-300" />
-                )}
+    <div className="bg-white rounded-lg w-[148px] relative">
+      {discountPercentage && (
+        <span className="absolute top-0 right-0 transform -translate-y-6  bg-red-500 text-white text-xs font-bold p-4 rounded">
+          %{discountPercentage}
+        </span>
+      )}
+      <img
+        className="h-[148px] w-full object-cover rounded-t-lg"
+        src={image}
+        alt={name}
+      />
+      <div className="px-4 py-3">
+        <h2 className="text-[16px] font-semibold ">{name}</h2>
+        <p className="text-gray-700 font-medium text-[12px] mt-1 ">
+          {description}
+        </p>
+
+        {/* Yorum Sayısı */}
+        {comment && (
+          <p className="text-sm text-gray-500 mt-1">{comment} Yorum</p>
+        )}
+
+        {/* Yıldız Değerlendirmesi */}
+        <div className="flex my-2">
+          {Array.from({ length: 5 }, (_, index) => (
+            <span key={index}>
+              {index < rate ? (
+                <FaStar className="text-yellow-500" />
+              ) : (
+                <FaRegStar className="text-gray-300" />
+              )}
+            </span>
+          ))}
+        </div>
+
+        {/* Fiyat Bilgisi */}
+        <div className="font-semibold text-lg text-gray-800">
+          {discountedPrice ? (
+            <>
+              <span>{discountedPrice} TL</span>
+              <span className="text-red-600 text-sm ml-2 line-through">
+                {price.toFixed(2)} TL
               </span>
-            ))}
-          </div>
-          <span className="font-semibold text-lg text-gray-800">
-            {price.toFixed(2)} {discountedPrice} TL
-            <span className="text-red-600 line-through">{discountedPrice}</span>
-          </span>
+            </>
+          ) : (
+            <span>{price} TL</span>
+          )}
         </div>
       </div>
     </div>
