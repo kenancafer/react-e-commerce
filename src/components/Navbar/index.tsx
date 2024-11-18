@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import dark_logo from "../../assets/images/LOGO_Siyah.png";
 import { GiHamburgerMenu } from "react-icons/gi";
-import SearchBar from "./SearchBar";
-import UserMenu from "./UserMenu";
-import CartIcon from "./CartIcon";
-import MobileMenu from "./MobileMenu";
-import InfoSection from "./InfoSection";
+import SearchBar from "./sections/SearchBar";
+import UserMenu from "./sections/UserMenu";
+import MobileMenu from "./sections/MobileMenu";
+import InfoSection from "./sections/InfoSection";
+import Sepet from "./sections/Sepet";
 
 interface LinkProps {
   name: string;
@@ -37,14 +37,14 @@ const Navbar = () => {
           </button>
 
           <Link to="/" className="mx-5 my-2">
-            <img src={dark_logo} alt="Logo" className="w-auto h-9" />
+            <img src={dark_logo} alt="Logo" className="w-auto h-9 max-w-none" />
           </Link>
 
           {/* Kullanıcı Menüsü ve Sepet İkonu */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-4 ">
             <SearchBar />
             <UserMenu />
-            <CartIcon />
+            <Sepet />
           </div>
         </nav>
       </div>

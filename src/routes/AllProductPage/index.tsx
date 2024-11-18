@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Card from "../../components/ProteinCard/Card";
-import { useLoaderData } from "react-router-dom";
+import { Link, useLoaderData } from "react-router-dom";
 
 interface proteinInterface {
   count: number;
@@ -21,9 +21,9 @@ interface Product {
 interface ProductPriceInfo {
   profit: number | null;
   total_price: number;
-  discounted_price?: number | null; // Discounted price olabilir ya da olmayabilir
+  discounted_price?: number | null;
   price_per_servings: number;
-  discount_percentage?: number | null; // Discount percentage olabilir ya da olmayabilir
+  discount_percentage?: number | null;
 }
 
 const Index: React.FC = () => {
@@ -37,23 +37,26 @@ const Index: React.FC = () => {
   console.log(data);
   return (
     <>
-      <h1 className="text-center text-4xl font-extrabold mt-10">TÜM ÜRÜNLER</h1>
+      <h1 className="text-center text-4xl font-extrabold my-10">TÜM ÜRÜNLER</h1>
       <div className="container mx-auto flex justify-center my-2">
-        <div className="grid grid-cols-12 gap-4 w-full max-w-screen-lg">
+        <div className="grid grid-cols-12 gap-4 max-w-screen-lg">
           {data.results.map((product, index) => (
             <div
               key={index}
-              className="col-span-6 p-4 md:p-0 sm:col-span-6 lg:col-span-3 flex justify-center"
+              className="col-span-6 p-4 md:p-0 md:col-span-4 lg:col-span-3 flex justify-center "
             >
-              <Card
-                name={product.name}
-                image={`${BASE_URL}${product.photo_src}`}
-                description={product.short_explanation}
-                comment={product.comment_count}
-                rating={product.average_star}
-                price={product.price_info.total_price}
-                discountedPrice={product.price_info.discounted_price}
-              />
+              <Link key={index} to={`/products/${product.slug}`}>
+                <Card
+                  name={product.name}
+                  image={`${BASE_URL}${product.photo_src}`}
+                  description={product.short_explanation}
+                  comment={product.comment_count}
+                  rating={product.average_star}
+                  price={product.price_info.total_price}
+                  discountedPrice={product.price_info.discounted_price}
+                  discountPercentage={product.price_info.discount_percentage}
+                />
+              </Link>
             </div>
           ))}
         </div>

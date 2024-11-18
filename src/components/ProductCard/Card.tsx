@@ -24,10 +24,12 @@ const Card: React.FC<CardProps> = ({
   return (
     <div className="bg-white rounded-lg w-[148px] relative">
       {discountPercentage && (
-        <span className="absolute top-0 right-0 transform -translate-y-6  bg-red-500 text-white text-xs font-bold p-4 rounded">
-          %{discountPercentage}
+        <span className="absolute top-0 right-0 -translate-y-6 bg-red-500 text-white text-xs font-medium p-2 rounded text-center flex flex-col">
+          <span>%{discountPercentage}</span>
+          <span>indirim</span>
         </span>
       )}
+
       <img
         className="h-[148px] w-full object-cover rounded-t-lg"
         src={image}

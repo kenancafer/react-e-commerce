@@ -9,10 +9,11 @@ const proteinProducts = [
     description: "Yüksek kaliteli izole protein tozu.",
     rating: 4.8,
     reviews: 3200,
-    price: 250,
     comment: "asdas",
+    price: 250,
     discountedPrice: 199,
   },
+
   {
     id: 2,
     name: "Casein Protein",
@@ -207,6 +208,7 @@ const proteinProducts = [
 const Index = () => {
   const [visibleCount, setVisibleCount] = useState(12);
   const [isShowMore, setShowMore] = useState(false);
+  console.log(proteinProducts);
   const text = `Vücudun tüm fonksiyonlarını sağlıklı bir şekilde yerine getirmesini sağlayan temel yapı taşlarından biri proteindir. Protein kısaca, bir veya daha fazla amino asit artığından oluşan, kas gelişiminden bağışıklık sistemine kadar birçok hayati fonksiyonda rol oynayan önemli bir moleküldür. Vücut tarafından üretilmeyen bazı esansiyel amino asitlerin protein kaynaklı besinlerle alınması, sağlıklı bir yaşam için büyük önem taşır. Sporcular ve aktif bireyler için ise yeterli protein alımı, kas onarımı ve yenilenmesi açısından kritik rol oynar.`;
   const showMore = () => {
     setVisibleCount(proteinProducts.length);

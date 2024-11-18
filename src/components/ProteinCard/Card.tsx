@@ -20,17 +20,19 @@ const Card: React.FC<CardProps> = ({
   discountedPrice,
   discountPercentage,
 }) => {
+  console.log("Discount Percentage:", discountPercentage);
   const rate = Math.round(rating);
 
   return (
-    <div className=" bg-white container w-[400px]">
+    <div className=" bg-white  relative">
       {discountPercentage && (
-        <span className="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
-          %{discountPercentage} İndirim
+        <span className="absolute top-0 right-0 bg-red-500 text-white text-xs font-medium p-2 rounded text-center flex flex-col">
+          <span>%{discountPercentage}</span>
+          <span>indirim</span>
         </span>
       )}
       <img
-        className="h-[277px] w-[277px] object-cover"
+        className="h-[277px] w-[250px] object-cover "
         src={image}
         alt={name}
       />
@@ -38,7 +40,7 @@ const Card: React.FC<CardProps> = ({
         <div className="text-[16px] mb-2 font-semibold">{name}</div>
         <p className="text-gray-700 font-medium text-[11px]">{description}</p>
         <div className="">{comment} Yorum</div>
-        <div className="flex items-center ">
+        <div className="flex items-center">
           {Array.from({ length: 5 }, (_, index) => (
             <span key={index}>
               {index < rate ? (
