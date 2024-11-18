@@ -19,7 +19,7 @@ import {
   AccountInformation,
 } from "./root";
 import ErrorPage from "./routes/ErrorPage";
-import { fetchBestSellers } from "./routes/HomePage/loader";
+import { fetchBestSellers } from "./components/BestSeller/loader";
 import { fetchAllProduct } from "./routes/AllProductPage/loader";
 import { fetchProductDetails } from "./routes/ProductDetails/loader";
 
