@@ -74,7 +74,15 @@ export function useProductVariants(productVariants: ProductVariant[]) {
       sizeA.gram === sizeB.gram
     );
   }
-
+  function getDiscountPercentageForSize(size: ProductVariantSize) {
+    const variantWithDiscount = productVariants.find(
+      (variant) =>
+        isSameSize(variant.size, size) && variant.price.discount_percentage
+    );
+    return variantWithDiscount
+      ? variantWithDiscount.price.discount_percentage
+      : null;
+  }
   return {
     selectedVariant,
     productAromas,
@@ -85,5 +93,6 @@ export function useProductVariants(productVariants: ProductVariant[]) {
     selectSize,
     isSelectedSize,
     isSizeAvailable,
+    getDiscountPercentageForSize,
   };
 }
