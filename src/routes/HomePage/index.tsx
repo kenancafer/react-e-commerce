@@ -1,29 +1,26 @@
-import headerPicture from "../../assets/images/homepage-pic.jpeg";
-import homePageBottomPic from "../../assets/images/homepage-bottom.png";
 import { Product, BestSeller } from "./root";
+import { useLoaderData } from "react-router-dom";
+import { useEffect } from "react";
+import { useBestSellerStore } from "../../store/store";
+import { BestSellerProduct } from "../../components/BestSeller/type";
+import TopImageSection from "./sections/TopImageSection";
+import BottomImageSection from "./sections/BottomImageSection";
 import BottomText from "./sections/BottomText";
 const HomePage = () => {
+  const data = useLoaderData() as BestSellerProduct[]; // Loader ile gelen veriyi al
+  const setBestSellerData = useBestSellerStore(
+    (state) => state.setBestSellerData
+  );
+
+  useEffect(() => {
+    setBestSellerData(data); // Store'a veriyi kaydet
+  }, [data, setBestSellerData]);
   return (
     <>
-      {/*top image section*/}
-      <div className="w-full h-[50vh] sm:h-full">
-        <img
-          src={headerPicture}
-          className="w-full h-full object-cover object-center "
-          alt=""
-        />
-      </div>
+      <TopImageSection />
       <Product />
       <BestSeller />
-
-      <div className="w-full h-[50vh]">
-        <img
-          src={homePageBottomPic}
-          className=" w-full h-full object-cover object-right"
-          alt=""
-        />
-      </div>
-
+      <BottomImageSection />
       <BottomText />
     </>
   );

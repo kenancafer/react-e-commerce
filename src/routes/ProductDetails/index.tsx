@@ -1,122 +1,60 @@
 import { useLoaderData } from "react-router-dom";
 import Comments from "../../components/Comments/comments";
-import { BestSeller } from "../HomePage/root";
-import MenuDropdown from "./sections/Drowdown";
+import MenuDropdown from "./sections/Dropdown";
 import IconSide from "./sections/IconSide";
 import IncreaseDecreaseBtn from "./sections/IncreaseDecreaseBtn";
 import LastSeenProducts from "./sections/LastSeenProducts";
-import { useState } from "react";
 import { IoCheckmarkCircleOutline } from "react-icons/io5";
-
-export interface protuctDetail {
-  average_stare: number;
-  comment_count: number;
-  explanation: Explanation;
-  name: string;
-  id: number;
-  short_explanation: string;
-  slug: string;
-  tags: string[];
-  variants: Variant[];
-  nutritional_content: NutritionalContent;
-  amino_acid_facts: AminoAcidFact[];
-  ingredients: Ingredient[];
-  portion_sizes: string[];
-}
-interface Explanation {
-  usage: string;
-  features: string;
-  description: string;
-}
-interface AminoAcidFact {
-  name: string;
-  amounts: string[];
-}
-interface Ingredient {
-  aroma: string;
-  value: string;
-}
-interface NutritionalContent {
-  energy: string;
-  protein: string;
-  carbohydrate: string;
-  sugar: string;
-  fat: string;
-  saturatedFat: string;
-  salt: string;
-  vitaminB6: string;
-  DigeZyme: string;
-}
-interface PriceInfo {
-  profit: number | null;
-  total_price: number;
-  discounted_price?: number | null; // Discounted price olabilir ya da olmayabilir
-  price_per_servings: number;
-  discount_percentage?: number | null; // Discount percentage olabilir ya da olmayabilir
-}
-interface Size {
-  pieces: number;
-  total_services: number;
-  gram: number;
-}
-interface Variant {
-  id: string;
-  size: Size;
-  aroma: string;
-  price: PriceInfo;
-  photo_src: string;
-  is_available: boolean;
-}
+import { protuctDetail } from "../../hooks/types";
+import ProgresBar from "./sections/ProgresBar";
+import CommentTextBtn from "./sections/CommentTextBtn";
+import { FaRegStar, FaStar } from "react-icons/fa";
+import { useProductVariants } from "../../hooks/use-product-variants";
 const Index = () => {
   const { data: productData } = useLoaderData() as { data: protuctDetail };
+  const {
+    selectedVariant,
+    productAromas,
+    selectAroma,
+    productSizes,
+    selectSize,
+    isSelectedAroma,
+    isSelectedSize,
+    isSizeAvailable,
+    getDiscountPercentageForSize,
+  } = useProductVariants(productData.variants);
   const BASE_URL = "https://fe1111.projects.academy.onlyjs.com";
-  const uniqueVariants = productData.variants.filter(
-    (variant, index, self) =>
-      index ===
-      self.findIndex(
-        (v) =>
-          v.size.gram === variant.size.gram &&
-          v.size.total_services === variant.size.total_services
-      )
-  );
-  const uniqueAromas = productData.variants.filter(
-    (variant, index, self) =>
-      index === self.findIndex((v) => v.aroma === variant.aroma)
-  );
-  const [selectedSize, isSelectedSize] = useState<string | null>(
-    uniqueVariants[0]?.id || ""
-  );
-  const [selectedAroma, isSelectedAroma] = useState<string | null>(
-    uniqueAromas[0]?.id || ""
-  );
-  const handleVariantClick = (id: string) => {
-    isSelectedSize(id);
-  };
-  const handleAromaClick = (id: string) => {
-    isSelectedAroma(id);
-    console.log("asd");
-  };
 
   return (
     <>
       <div className="max-w-screen-lg mx-auto">
-        <div className="grid grid-cols-12 p-4 gap-4 ">
-          <div className="col-span-6">
-            <img
-              src={`${BASE_URL}${productData.variants[0].photo_src}`}
-              alt=""
-            />
+        <div className="grid grid-cols-12 p-4 space-x-10">
+          <div className="col-span-5">
+            <img src={`${BASE_URL}${selectedVariant.photo_src}`} alt="" />
+            <div className="hidden md:block lg:hidden">
+              <MenuDropdown />
+            </div>
           </div>
-          <div className="col-span-6">
+          <div className="col-span-7">
             <div>
               <h1 className="text-3xl font-bold">{productData.name}</h1>
               <div className="tracking-widest">
                 {productData.short_explanation}
               </div>
-              <span>
-                {productData.average_stare} Yıldız + {productData.comment_count}{" "}
-                Yorum
-              </span>
+              <div className="space-x-2">
+                <span className="flex items-center space-x-1">
+                  {Array.from({ length: 5 }, (_, index) => (
+                    <span key={index}>
+                      {index < productData.average_star ? (
+                        <FaStar className="text-yellow-500" />
+                      ) : (
+                        <FaRegStar className="text-gray-300" />
+                      )}
+                    </span>
+                  ))}
+                  <span>{productData.comment_count} Yorum</span>
+                </span>
+              </div>
 
               <div className="space-x-2 my-4">
                 {productData.tags.map((tag, index) => (
@@ -132,18 +70,18 @@ const Index = () => {
             <div>
               <h3 className="mt-5 font-bold text-2xl">AROMA :</h3>
               <div className="space-y-2">
-                {uniqueAromas.map((variant) => (
+                {productAromas.map((aroma, index) => (
                   <button
-                    key={variant.id}
-                    onClick={() => handleAromaClick(variant.id)}
+                    key={index}
+                    onClick={() => selectAroma(aroma)}
                     className={`relative border-4  p-3 px-10 ml-2 ${
-                      selectedAroma === variant.id
+                      isSelectedAroma(aroma)
                         ? "border-blue-800"
                         : "border-gray-200"
                     }`}
                   >
-                    {variant.aroma}
-                    {selectedAroma === variant.id && (
+                    {aroma}
+                    {isSelectedAroma(aroma) && (
                       <span className="absolute top-0 right-0 translate-x-2 -translate-y-3 text-white bg-blue-800 rounded-full">
                         <IoCheckmarkCircleOutline size={20} />
                       </span>
@@ -151,47 +89,76 @@ const Index = () => {
                   </button>
                 ))}
               </div>
+
               <h3 className="mt-5 font-bold text-2xl">BOYUT :</h3>
               <div className="flex my-2 space-x-4 font-medium">
-                {uniqueVariants.map((variant) => (
-                  <span
-                    key={variant.id}
-                    onClick={() => handleVariantClick(variant.id)}
-                    className={`relative p-5 border-4  ${
-                      selectedSize === variant.id
+                {productSizes.map((size, index) => (
+                  <button
+                    key={index}
+                    onClick={() => selectSize(size)}
+                    className={`relative p-3 w-[150px] border-4  ${
+                      isSelectedSize(size)
                         ? "border-blue-800"
                         : "border-gray-200"
-                    }`}
+                    } ${isSizeAvailable(size) ? "hidden" : ""}`}
                   >
+                    {/* Her boyut varyantı için indirim oranını kontrol et */}
+                    {getDiscountPercentageForSize(size) && (
+                      <span className="absolute top-0 -translate-y-4 left-9 bg-red-500 text-white text-xs  px-2 py-1 ">
+                        %{getDiscountPercentageForSize(size)} İndirim
+                      </span>
+                    )}
                     <div className="text-center">
-                      <div className="font-bold">{variant.size.gram}</div>
-                      {variant.size.total_services} servis
+                      <div className="font-bold">
+                        {size.gram}
+                        {size.pieces === 2 && ` X ${size.pieces} ADET`}
+                      </div>
+                      {size.total_services} servis
                     </div>
-                    {selectedSize === variant.id && (
+                    {isSelectedSize(size) && (
                       <span className="absolute top-0 right-0 translate-x-2 -translate-y-3 text-white bg-blue-800 rounded-full">
                         <IoCheckmarkCircleOutline size={20} />
                       </span>
                     )}
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>
             <div className="flex justify-between my-4">
               <span className="text-3xl font-bold">
-                {productData.variants[0].price.total_price} TL
+                {selectedVariant.price.discounted_price ? (
+                  <>
+                    <span className="text-3xl font-bold text-black">
+                      {selectedVariant.price.discounted_price.toFixed(2)} TL
+                    </span>
+                    <span className="text-lg font-medium text-red-500 line-through">
+                      {selectedVariant.price.total_price.toFixed(2)} TL
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-3xl font-bold text-black">
+                    {selectedVariant.price.total_price.toFixed(2)} TL
+                  </span>
+                )}
               </span>
               <span className="text-lg font-medium">
-                {productData.variants[0].price.price_per_servings} / Servis
+                {selectedVariant.price.price_per_servings} / Servis
               </span>
             </div>
-            <IncreaseDecreaseBtn />
+            <IncreaseDecreaseBtn
+              selectedVariant={selectedVariant}
+              productName={productData.name}
+            />
             <IconSide />
-            <MenuDropdown />
+            <div className="hidden lg:block">
+              <MenuDropdown />
+            </div>
           </div>
         </div>
         <LastSeenProducts />
+        <ProgresBar />
+        <CommentTextBtn />
         <Comments />
-        <BestSeller />
       </div>
     </>
   );
