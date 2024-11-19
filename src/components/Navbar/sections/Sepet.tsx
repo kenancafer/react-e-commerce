@@ -4,6 +4,7 @@ import { IoCaretForward } from "react-icons/io5";
 import { MdOutlineShoppingCart } from "react-icons/md";
 import Card from "../../SepetCard/Card";
 import { useCartStore } from "../../../store/cartStore";
+import { Link } from "react-router-dom";
 
 const Sepet: React.FC = () => {
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -97,9 +98,13 @@ const Sepet: React.FC = () => {
             <div className="text-right font-bold">
               Toplam: <span>{totalPrice} TL</span>
             </div>
-            <button className="bg-black w-full p-4 rounded text-white font-bold flex justify-center items-center my-5 gap-2">
+            <Link
+              onClick={() => setIsCartOpen(false)}
+              to={"/PaymentPage"}
+              className="bg-black w-full p-4 rounded text-white font-bold flex justify-center items-center my-5 gap-2"
+            >
               DEVAM ET <IoCaretForward size={20} />
-            </button>
+            </Link>
           </div>
         </div>
       </div>
