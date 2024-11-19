@@ -11,3 +11,4 @@ export { default as ProductDetail } from "./routes/ProductDetails/index";
 export { default as AskedQuestion } from "./routes/S.S.S/index";
 export { default as LoginRegister } from "./routes/LoginRegister/index";
 export { default as AccountInformation } from "./routes/AccountInformation/index";
+export { default as PaymentPage } from "./routes/PaymentPage/index";
