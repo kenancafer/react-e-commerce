@@ -1,15 +1,21 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import { Footer } from "./HomePage/root";
 import ScrollToTop from "./ScrollToTop";
 
 const Root = () => {
+  const location = useLocation();
+
+  // Footer'ın görünmemesi gereken yollar
+  const hideFooterPaths = ["/PaymentPage"];
+
+  const shouldShowFooter = !hideFooterPaths.includes(location.pathname);
   return (
     <>
       <ScrollToTop />
-      <Navbar />
+      {shouldShowFooter && <Navbar />}
       <Outlet />
-      <Footer />
+      {shouldShowFooter && <Footer />}
     </>
   );
 };
