@@ -24,13 +24,17 @@ const Index = () => {
     getDiscountPercentageForSize,
   } = useProductVariants(productData.variants);
   const BASE_URL = "https://fe1111.projects.academy.onlyjs.com";
-
+  console.log(productData);
   return (
     <>
       <div className="max-w-screen-lg mx-auto">
-        <div className="grid grid-cols-12 p-4 space-x-10">
+        <div className="md:grid grid-cols-12 p-4 space-x-10">
           <div className="col-span-5">
-            <img src={`${BASE_URL}${selectedVariant.photo_src}`} alt="" />
+            <img
+              src={`${BASE_URL}${selectedVariant.photo_src}`}
+              alt=""
+              className="w-[450px] mb-3 md:mb-0 md:w-auto"
+            />
             <div className="hidden md:block lg:hidden">
               <MenuDropdown />
             </div>
@@ -56,7 +60,7 @@ const Index = () => {
                 </span>
               </div>
 
-              <div className="space-x-2 my-4">
+              <div className=" my-4">
                 {productData.tags.map((tag, index) => (
                   <button
                     className="bg-gray-100 p-3 rounded-full cursor-auto"
@@ -104,13 +108,15 @@ const Index = () => {
                   >
                     {/* Her boyut varyantı için indirim oranını kontrol et */}
                     {getDiscountPercentageForSize(size) && (
-                      <span className="absolute top-0 -translate-y-4 left-9 bg-red-500 text-white text-xs  px-2 py-1 ">
+                      <span className="absolute top-0 -translate-y-4 left-8 bg-red-500 text-white text-xs md:px-2 py-1 ">
                         %{getDiscountPercentageForSize(size)} İndirim
                       </span>
                     )}
                     <div className="text-center">
                       <div className="font-bold">
-                        {size.gram}
+                        {size.gram < 1000
+                          ? `${size.gram} G`
+                          : `${size.gram / 1000} KG`}
                         {size.pieces === 2 && ` X ${size.pieces} ADET`}
                       </div>
                       {size.total_services} servis
