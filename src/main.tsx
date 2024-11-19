@@ -17,6 +17,7 @@ import {
   AskedQuestion,
   LoginRegister,
   AccountInformation,
+  PaymentPage,
 } from "./root";
 import ErrorPage from "./routes/ErrorPage";
 import { fetchBestSellers } from "./components/BestSeller/loader";
@@ -83,6 +84,10 @@ const router = createBrowserRouter([
       {
         path: "/AccountInformation",
         element: <AccountInformation />,
+      },
+      {
+        path: "/PaymentPage",
+        element: <PaymentPage />,
       },
     ],
   },
