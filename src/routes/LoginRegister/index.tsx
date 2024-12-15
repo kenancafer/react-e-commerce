@@ -1,33 +1,84 @@
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 
 const LoginRegister = () => {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
-
-  // Giriş formu için state
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
-
-  // Kayıt formu için state
-  const [registerName, setRegisterName] = useState("");
   const [registerEmail, setRegisterEmail] = useState("");
+  const [registerFirstName, setRegisterFirstName] = useState("");
+  const [registerLastName, setRegisterLastName] = useState("");
   const [registerPassword, setRegisterPassword] = useState("");
-  const [registerSurname, setRegisterSurname] = useState("");
+  const [registerPassword2, setRegisterPassword2] = useState("");
+  interface RegisterPayload {
+    email: string;
+    password: string;
+    password2: string;
+    api_key: string;
+    first_name: string;
+    last_name: string;
+  }
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // Giriş işlemleri burada yapılacak
-    console.log("Giriş yapılıyor:", loginEmail, loginPassword);
+    const data = {
+      username: loginEmail,
+      password: loginPassword,
+      api_key: "587685",
+    };
+    try {
+      const response = await fetch(
+        "https://fe1111.projects.academy.onlyjs.com/api/v1/auth/login",
+        {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: {
+            "Content-Type": "application/json",
+          },
+        }
+      );
+      const responseJson = (await response.json()) as {
+        access_token: string;
+        refresh_token: string;
+      };
+      console.log(responseJson);
+      localStorage.setItem("accessToken", responseJson.access_token);
+      localStorage.setItem("refreshToken", responseJson.refresh_token);
+      // localStorage.setItem("user", JSON.stringify(responseJson.user));
+
+      if (response.ok) {
+        console.log("Başarıyla giriş yapıldı:", responseJson);
+      } else {
+        console.error("Giriş hatası:", responseJson);
+      }
+    } catch (error) {
+      console.error("Bir hata oluştu:", error);
+    }
   };
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // Kayıt işlemleri burada yapılacak
-    console.log(
-      "Kayıt yapılıyor:",
-      registerName,
-      registerEmail,
-      registerPassword
+
+    const data: RegisterPayload = {
+      email: registerEmail,
+      password: registerPassword,
+      password2: registerPassword2,
+      api_key: "587685",
+      first_name: registerFirstName,
+      last_name: registerLastName,
+    };
+
+    const response = await fetch(
+      "https://fe1111.projects.academy.onlyjs.com/api/v1/auth/register",
+      {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
     );
+    const responseJson = await response.json();
+    console.log(responseJson);
   };
 
   return (
@@ -56,16 +107,16 @@ const LoginRegister = () => {
         </button>
       </div>
 
-      {/* Formlar */}
       {activeTab === "login" ? (
         <form className="space-y-6" onSubmit={handleLoginSubmit}>
           <div>
-            <label htmlFor="loginEmail" className="block text-sm font-medium">
+            <label htmlFor="username" className="block text-sm font-medium">
               *E-Posta
             </label>
             <input
               type="email"
-              id="loginEmail"
+              id="username"
+              name="username"
               className="w-full p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={loginEmail}
               onChange={(e) => setLoginEmail(e.target.value)}
@@ -83,6 +134,7 @@ const LoginRegister = () => {
             <input
               type="password"
               id="loginPassword"
+              name="loginPassword"
               className="w-full p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={loginPassword}
               onChange={(e) => setLoginPassword(e.target.value)}
@@ -110,9 +162,10 @@ const LoginRegister = () => {
               <input
                 type="text"
                 id="registerFirstName"
+                name="registerFirstName"
                 className="p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-                value={registerName}
-                onChange={(e) => setRegisterName(e.target.value)}
+                value={registerFirstName}
+                onChange={(e) => setRegisterFirstName(e.target.value)}
                 required
               />
             </div>
@@ -127,9 +180,10 @@ const LoginRegister = () => {
               <input
                 type="text"
                 id="registerLastName"
+                name="registerLastName"
                 className="p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-                value={registerSurname}
-                onChange={(e) => setRegisterSurname(e.target.value)}
+                value={registerLastName}
+                onChange={(e) => setRegisterLastName(e.target.value)}
                 required
               />
             </div>
@@ -145,6 +199,7 @@ const LoginRegister = () => {
             <input
               type="email"
               id="registerEmail"
+              name="registerEmail"
               className="w-full p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={registerEmail}
               onChange={(e) => setRegisterEmail(e.target.value)}
@@ -161,10 +216,29 @@ const LoginRegister = () => {
             </label>
             <input
               type="password"
+              name="registerPassword"
               id="registerPassword"
               className="w-full p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
               value={registerPassword}
               onChange={(e) => setRegisterPassword(e.target.value)}
+              required
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="registerPassword2"
+              className="block text-sm font-medium"
+            >
+              *Şifre Tekrar
+            </label>
+            <input
+              type="password"
+              name="registerPassword2"
+              id="registerPassword2"
+              className="w-full p-2 border rounded bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              value={registerPassword2}
+              onChange={(e) => setRegisterPassword2(e.target.value)}
               required
             />
           </div>
