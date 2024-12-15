@@ -96,9 +96,9 @@ const Index = () => {
 
               <h3 className="mt-5 font-bold text-2xl">BOYUT :</h3>
               <div className="flex my-2 space-x-4 font-medium">
-                {productSizes.map((size, index) => (
+                {productSizes.map((size) => (
                   <button
-                    key={index}
+                    key={`${size.gram}-${size.total_services}`}
                     onClick={() => selectSize(size)}
                     className={`relative p-3 w-[150px] border-4  ${
                       isSelectedSize(size)
@@ -106,7 +106,6 @@ const Index = () => {
                         : "border-gray-200"
                     } ${isSizeAvailable(size) ? "hidden" : ""}`}
                   >
-                    {/* Her boyut varyantı için indirim oranını kontrol et */}
                     {getDiscountPercentageForSize(size) && (
                       <span className="absolute top-0 -translate-y-4 left-8 bg-red-500 text-white text-xs md:px-2 py-1 ">
                         %{getDiscountPercentageForSize(size)} İndirim
@@ -114,10 +113,14 @@ const Index = () => {
                     )}
                     <div className="text-center">
                       <div className="font-bold">
-                        {size.gram < 1000
-                          ? `${size.gram} G`
-                          : `${size.gram / 1000} KG`}
-                        {size.pieces === 2 && ` X ${size.pieces} ADET`}
+                        {size.gram
+                          ? typeof size.gram === "number"
+                            ? size.gram < 1000
+                              ? `${size.gram} G`
+                              : `${size.gram / 1000} KG`
+                            : size.gram
+                          : size.pieces >= 2}
+                        {size.pieces >= 2 ? ` X ${size.pieces} ADET` : ""}
                       </div>
                       {size.total_services} servis
                     </div>

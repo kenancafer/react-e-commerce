@@ -8,6 +8,7 @@ interface CartItem {
   quantity: number;
   imgUrl: string;
   size: number | "";
+  pieces: number;
 }
 
 interface CartStore {

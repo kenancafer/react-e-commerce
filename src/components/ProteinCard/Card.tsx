@@ -1,8 +1,8 @@
 import { FaRegStar, FaStar } from "react-icons/fa";
 
-interface CardProps {
+export interface CardProps {
   name: string;
-  image: string;
+  photo_src: string;
   description: string;
   comment: string;
   rating: number;
@@ -12,7 +12,7 @@ interface CardProps {
 }
 const Card: React.FC<CardProps> = ({
   name,
-  image,
+  photo_src,
   description,
   comment,
   rating,
@@ -20,7 +20,6 @@ const Card: React.FC<CardProps> = ({
   discountedPrice,
   discountPercentage,
 }) => {
-  console.log("Discount Percentage:", discountPercentage);
   const rate = Math.round(rating);
 
   return (
@@ -33,7 +32,7 @@ const Card: React.FC<CardProps> = ({
       )}
       <img
         className="h-[277px] w-[250px] object-cover "
-        src={image}
+        src={photo_src}
         alt={name}
       />
       <div className="px-6 py-4">

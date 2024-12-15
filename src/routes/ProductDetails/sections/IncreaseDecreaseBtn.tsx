@@ -11,6 +11,7 @@ interface IncreaseDecreaseBtnProps {
     aroma?: string;
     size: {
       gram: number | undefined;
+      pieces: number;
     };
   };
   productName: string;
@@ -41,11 +42,11 @@ const IncreaseDecreaseBtn = ({
   const handleAddToCart = () => {
     const uniqueKey = `${selectedVariant.aroma || "default"}-${
       selectedVariant.size.gram || "default"
-    }`;
+    }-${selectedVariant.size.pieces || 1}`;
 
     addToCart({
-      id: uniqueKey, // benzersiz ID
-      name: productName, // Burada productName'i kullanıyoruz
+      id: uniqueKey,
+      name: productName,
       price:
         selectedVariant.price.discounted_price ??
         selectedVariant.price.total_price,
@@ -53,7 +54,9 @@ const IncreaseDecreaseBtn = ({
       imgUrl: `${BASE_URL}${selectedVariant.photo_src}`,
       aroma: selectedVariant.aroma || "Belirtilmemiş",
       size: selectedVariant.size.gram ?? 0,
+      pieces: selectedVariant.size.pieces,
     });
+    setCount(1);
   };
 
   return (

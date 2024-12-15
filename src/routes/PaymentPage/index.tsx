@@ -9,8 +9,12 @@ import {
   TbCircleNumber3,
   TbCircleNumber3Filled,
 } from "react-icons/tb";
+import DeliveryAddress from "./sections/address";
+import Cargo from "./sections/cargo";
+import Payment from "./sections/payment";
+import PaymentPageProducts from "./sections/paymentProducts";
 const Index = () => {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(1);
 
   const toggleDropdown = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -18,7 +22,7 @@ const Index = () => {
 
   return (
     <>
-      <div className="flex h-screen w-screen">
+      <div className="flex">
         <div className="w-1/2 flex flex-col">
           <div className=" flex items-center justify-between p-4 mx-100 p-10">
             <Link to={"/"}>
@@ -57,7 +61,9 @@ const Index = () => {
                   openIndex === 1 ? "max-h-screen" : "max-h-0"
                 }`}
               >
-                <div className="pb-5 text-sm text-slate-500">asdasds</div>
+                <div className="pb-5 text-sm text-slate-500">
+                  <DeliveryAddress toggleDropdown={toggleDropdown} />
+                </div>
               </div>
             </div>
             <div className="border-b border-slate-200">
@@ -87,7 +93,9 @@ const Index = () => {
                   openIndex === 2 ? "max-h-screen" : "max-h-0"
                 }`}
               >
-                <div className="pb-5 text-sm text-slate-500">asdasdasd</div>
+                <div className="pb-5 text-sm text-slate-500">
+                  <Cargo toggleDropdown={toggleDropdown} />
+                </div>
               </div>
             </div>
             <div className="border-b border-slate-200">
@@ -117,13 +125,15 @@ const Index = () => {
                   openIndex === 3 ? "max-h-screen" : "max-h-0"
                 }`}
               >
-                <div className="pb-5 text-sm text-slate-500">asddsaasd</div>
+                <div className="pb-5 text-sm text-slate-500">
+                  <Payment />
+                </div>
               </div>
             </div>
           </div>
         </div>
-        <div className="w-1/2 bg-slate-200 flex items-center justify-center">
-          <div>asd</div>
+        <div className="w-1/2  bg-slate-200">
+          <PaymentPageProducts />
         </div>
       </div>
     </>

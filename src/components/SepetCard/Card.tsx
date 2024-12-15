@@ -4,7 +4,6 @@ const Card = () => {
   const cartItems = useCartStore((state) => state.cartItems);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const removeFromCart = useCartStore((state) => state.removeFromCart);
-
   const decreaseQuantity = (itemId: string) => {
     const item = cartItems.find((item) => item.id === itemId);
     if (item && item.quantity > 1) {
@@ -22,7 +21,7 @@ const Card = () => {
   };
 
   return (
-    <div className="mt-10 text-center">
+    <div className="mt-10 ">
       {cartItems.length === 0 ? (
         <p>Sepetiniz boş</p>
       ) : (
@@ -41,12 +40,20 @@ const Card = () => {
                     <div className="font-semibold text-lg">{item.name}</div>
                     <div className="text-sm text-gray-600">{item.aroma}</div>
                     <div className="text-sm text-gray-600">
-                      {item.size} gram
+                      {item.size
+                        ? typeof item.size === "number"
+                          ? item.size < 1000
+                            ? `${item.size} G`
+                            : `${item.size / 1000} KG`
+                          : item.size
+                        : ""}
+                      {item.pieces >= 2 ? ` X ${item.pieces} ADET` : ""}
                     </div>
                   </div>
                 </div>
+
                 {/* Fiyat ve miktar */}
-                <div className="">
+                <div className="flex-col items-center justify-center">
                   <div className="font-semibold text-xl">{item.price} TL</div>
                   <div className="mt-2 flex items-center space-x-2">
                     <button

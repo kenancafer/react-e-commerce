@@ -1,6 +1,5 @@
 // Menu.tsx
 import { Link } from "react-router-dom";
-
 const Menu: React.FC = () => {
   const proteinLinks = [
     { name: "PROTEİN", to: "/Protein" },

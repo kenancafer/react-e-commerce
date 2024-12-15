@@ -20,6 +20,7 @@ const HomePage = () => {
       <TopImageSection />
       <Product />
       <BestSeller />
+
       <BottomImageSection />
       <BottomText />
     </>

@@ -41,11 +41,11 @@ const UserMenu = () => {
   return (
     <div className="relative" ref={dropdownRef}>
       <button
-        className="flex items-center bg-white p-2 border border-gray-600 rounded"
+        className="flex items-center bg-white py-2 px-4 ml-5 border border-gray-600 rounded"
         onClick={toggleMenu}
       >
         <FaUser size={30} className="text-gray-600" />
-        <span className="ml-2 text-gray-600">HESAP</span>
+        <span className="ml-2 text-gray-600">HESAP </span>
         <BsCaretDownFill size={20} className="mx-2" />
       </button>
 
@@ -64,12 +64,6 @@ const UserMenu = () => {
           >
             Giriş Yap
           </Link>
-          <a
-            href="#"
-            className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-          >
-            Hesap Bilgileri
-          </a>
         </div>
       )}
     </div>
