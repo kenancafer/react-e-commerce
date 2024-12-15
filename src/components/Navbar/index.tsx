@@ -7,27 +7,14 @@ import UserMenu from "./sections/UserMenu";
 import MobileMenu from "./sections/MobileMenu";
 import InfoSection from "./sections/InfoSection";
 import Sepet from "./sections/Sepet";
-
-interface LinkProps {
-  name: string;
-  to: string;
-}
-
-const navLinks: LinkProps[] = [
-  { name: "PROTEİN", to: "/Protein" },
-  { name: "SPOR GIDALARI", to: "/SportsFood" },
-  { name: "SAĞLIK", to: "/Health" },
-  { name: "GIDA", to: "/Food" },
-  { name: "VİTAMİN", to: "/Vitamins" },
-  { name: "TÜM ÜRÜNLER", to: "/AllProduct" },
-];
+import Menu from "./sections/Menu";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <div className="bg-white sticky top-0 z-10 ">
+      <div className="bg-white z-10">
         <nav className="container p-4 flex items-center mx-auto justify-between max-w-screen-xl">
           <button
             onClick={() => setIsOpen(!isOpen)}
@@ -40,27 +27,23 @@ const Navbar = () => {
             <img src={dark_logo} alt="Logo" className="w-auto h-9 max-w-none" />
           </Link>
 
-          {/* Kullanıcı Menüsü ve Sepet İkonu */}
           <div className="hidden md:flex items-center gap-4 ">
             <SearchBar />
             <UserMenu />
             <Sepet />
           </div>
+          <div className="md:hidden">
+            <Sepet />
+          </div>
         </nav>
+        <div className="md:hidden mb-2 ">
+          <SearchBar />
+        </div>
       </div>
 
       <MobileMenu isOpen={isOpen} toggleMenu={() => setIsOpen(!isOpen)} />
 
-      <div className="bg-black text-white py-3 hidden md:block">
-        <div className="container mx-auto flex justify-around">
-          {navLinks.map((link, index) => (
-            <Link key={index} to={link.to}>
-              {link.name}
-            </Link>
-          ))}
-        </div>
-      </div>
-
+      <Menu />
       <div className="hidden md:flex bg-gray-100 p-4">
         <InfoSection />
       </div>
