@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useCartStore } from "../../../store/cartStore";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 interface IncreaseDecreaseBtnProps {
   selectedVariant: {
@@ -43,7 +45,15 @@ const IncreaseDecreaseBtn = ({
     const uniqueKey = `${selectedVariant.aroma || "default"}-${
       selectedVariant.size.gram || "default"
     }-${selectedVariant.size.pieces || 1}`;
-
+    toast.success("Ürün sepete eklendi!", {
+      position: "bottom-right",
+      autoClose: 3000, // 3 saniye sonra kapanır
+      hideProgressBar: false,
+      closeOnClick: true,
+      pauseOnHover: true,
+      draggable: true,
+      theme: "light",
+    });
     addToCart({
       id: uniqueKey,
       name: productName,
@@ -89,6 +99,7 @@ const IncreaseDecreaseBtn = ({
           SEPETE EKLE
         </button>
       </div>
+      <ToastContainer />
     </div>
   );
 };
