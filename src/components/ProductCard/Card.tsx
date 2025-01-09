@@ -60,11 +60,11 @@ const Card: React.FC<CardProps> = ({
         </div>
 
         {/* Fiyat Bilgisi */}
-        <div className="font-semibold text-lg text-gray-800">
+        <div className="font-semibold text-md text-gray-800">
           {discountedPrice ? (
             <>
               <span>{discountedPrice} TL</span>
-              <span className="text-red-600 text-sm ml-2 line-through">
+              <span className="text-red-600 text-sm line-through">
                 {price.toFixed(2)} TL
               </span>
             </>
