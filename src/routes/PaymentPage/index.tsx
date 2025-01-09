@@ -22,15 +22,17 @@ const Index = () => {
 
   return (
     <>
-      <div className="flex">
-        <div className="w-1/2 flex flex-col">
+      <div className="lg:flex ">
+        <div className="lg:w-1/2 flex flex-col">
           <div className=" flex items-center justify-between p-4 mx-100 p-10">
             <Link to={"/"}>
               <img src={logoSiyah} alt="Logo" />
             </Link>
             <div className="text-right">
-              <div className="font-bold text-xl">İsim Soyisim</div>
-              <div>isimsoyisim@gmail.com</div>
+              <div className="font-bold lg:text-xl text-sm">İsim Soyisim</div>
+              <div className="lg:text-lg text-sm ml-5">
+                isimsoyisim@gmail.com
+              </div>
             </div>
           </div>
           <div className="flex-grow mt-10 mx-100 p-10">
@@ -132,7 +134,7 @@ const Index = () => {
             </div>
           </div>
         </div>
-        <div className="w-1/2  bg-slate-200">
+        <div className="lg:w-1/2 bg-slate-200 h-screen">
           <PaymentPageProducts />
         </div>
       </div>

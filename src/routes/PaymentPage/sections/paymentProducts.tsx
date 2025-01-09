@@ -33,7 +33,9 @@ const PaymentPageProducts = () => {
                         className="w-24 h-24 object-cover rounded"
                       />
                       <div>
-                        <div className="font-semibold text-lg">{item.name}</div>
+                        <div className="font-semibold lg:text-lg text-md">
+                          {item.name}
+                        </div>
                         <div className="text-sm text-gray-600">
                           {item.aroma} {item.size != "" ? "/ " : ""}
                           {item.size
@@ -47,7 +49,7 @@ const PaymentPageProducts = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="font-semibold text-xl">
+                    <div className="font-semibold lg:text-xl text-md mr-2 lg:mr-0">
                       {(item.price * item.quantity).toFixed(2)} TL
                     </div>
                   </div>
