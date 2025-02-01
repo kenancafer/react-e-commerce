@@ -1,0 +1,46 @@
+/* Slider container */
+.blaze-slider {
+  width: 100%;
+  overflow: hidden; /* Overflow'u gizle */
+}
+
+.blaze-container {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.blaze-track {
+  display: flex;
+  transition: transform 500ms ease-in-out; /* Kaydırma animasyonu */
+}
+
+/* Item's width */
+.blaze-track > div {
+  flex: 0 0 25%; /* Her öğe %25 genişliğinde olacak */
+  box-sizing: border-box;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .blaze-track > div {
+    flex: 0 0 100%; /* Mobilde her öğe tam genişlikte */
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .blaze-track > div {
+    flex: 0 0 50%; /* Tabletde her öğe %50 genişliğinde */
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+  .blaze-track > div {
+    flex: 0 0 33.33%; /* Orta ekranlarda her öğe %33 genişliğinde */
+  }
+}
+
+@media (min-width: 1441px) {
+  .blaze-track > div {
+    flex: 0 0 25%; /* Büyük ekranlarda her öğe %25 genişliğinde */
+  }
+}
