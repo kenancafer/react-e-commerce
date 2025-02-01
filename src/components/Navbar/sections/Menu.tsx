@@ -55,9 +55,9 @@ const Menu: React.FC = () => {
                 onMouseEnter={() => setHoveredCategory(category.id)}
                 onMouseLeave={() => setHoveredCategory(null)}
               >
-                <Link to={""} className="px-4 py-2 flex items-center">
+                <span className="px-4 py-2 flex items-center">
                   {category.name} <IoIosArrowDown className="ml-1" />
-                </Link>
+                </span>
                 {hoveredCategory === category.id && (
                   <div className="absolute z-50 flex w-[100%] left-[0%] top-[45px] bg-gray-100 py-1 px-4 text-gray-800 grid grid-cols-12 shadow-xl roundedé">
                     <div className="col-span-4 ">
