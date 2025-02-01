@@ -6,7 +6,7 @@ const Comments = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const commentsPerPage = 5;
 
-  // Gösterilecek yorumları hesaplayın
+  // Gösterilecek yorumları hesaplama
   const currentComments = comments.slice(
     (currentPage - 1) * commentsPerPage,
     currentPage * commentsPerPage
@@ -15,7 +15,6 @@ const Comments = () => {
   // Sayfa değiştirme fonksiyonu
   const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-  // Toplam sayfa sayısını hesaplayın
   const totalPages = Math.ceil(comments.length / commentsPerPage);
   return (
     <div className="container mx-auto max-w-screen-xl">
