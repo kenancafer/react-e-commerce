@@ -1,12 +1,16 @@
 import { useState, useEffect, useRef } from "react";
 import { BsCaretDownFill } from "react-icons/bs";
 import { FaUser } from "react-icons/fa";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useUserStore } from "../../../store/userStore";
 
 const UserMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const { isAuthenticated, firstName, logout } = useUserStore();
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const handleClickOutside = (event: MouseEvent) => {
     if (
@@ -15,6 +19,10 @@ const UserMenu = () => {
     ) {
       setIsOpen(false);
     }
+  };
+  const handleLogout = () => {
+    logout(); // Zustand'daki logout fonksiyonunu çalıştır
+    navigate("/LoginRegister"); // Kullanıcıyı login sayfasına yönlendir
   };
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
@@ -45,25 +53,41 @@ const UserMenu = () => {
         onClick={toggleMenu}
       >
         <FaUser size={30} className="text-gray-600" />
-        <span className="ml-2 text-gray-600">HESAP </span>
+        <span className="ml-2 text-gray-600">
+          {" "}
+          {!firstName ? "HESAP" : firstName.toUpperCase()}
+        </span>
         <BsCaretDownFill size={20} className="mx-2" />
       </button>
 
       {/* Dropdown Menü */}
       {isOpen && (
         <div className="absolute top-12 right-0 mt-2 w-48 bg-white border rounded shadow-lg z-50">
-          <a
-            href="#"
-            className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-          >
-            Profil
-          </a>
-          <Link
-            to="/LoginRegister"
-            className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
-          >
-            Giriş Yap
-          </Link>
+          {!isAuthenticated && (
+            <a
+              href="#"
+              className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
+            >
+              Profil
+            </a>
+          )}
+          {}
+
+          {isAuthenticated ? (
+            <div
+              onClick={handleLogout}
+              className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
+            >
+              Çıkış Yap
+            </div>
+          ) : (
+            <Link
+              to="/LoginRegister"
+              className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
+            >
+              Giriş Yap
+            </Link>
+          )}
         </div>
       )}
     </div>
