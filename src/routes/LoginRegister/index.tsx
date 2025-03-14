@@ -1,4 +1,15 @@
 import { FormEvent, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useUserStore } from "../../store/userStore";
+
+interface RegisterPayload {
+  email: string;
+  password: string;
+  password2: string;
+  api_key: string;
+  first_name: string;
+  last_name: string;
+}
 
 const LoginRegister = () => {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
@@ -9,14 +20,102 @@ const LoginRegister = () => {
   const [registerLastName, setRegisterLastName] = useState("");
   const [registerPassword, setRegisterPassword] = useState("");
   const [registerPassword2, setRegisterPassword2] = useState("");
-  interface RegisterPayload {
-    email: string;
-    password: string;
-    password2: string;
-    api_key: string;
-    first_name: string;
-    last_name: string;
-  }
+  const navigate = useNavigate();
+  const { firstName } = useUserStore();
+
+  // useEffect(() => {
+  //   const token = localStorage.getItem("accessToken");
+
+  //   if (token) {
+  //     const decodedToken = decodeToken(token);
+  //     console.log("✅ Çözümlenmiş Token:", decodedToken);
+
+  //     if (!decodedToken) {
+  //       console.log("🚨 Token çözümlenemedi, çıkış yapılıyor...");
+  //       logout();
+  //       return;
+  //     }
+
+  //     const expTime = decodedToken.exp * 1000;
+  //     const currentTime = Date.now();
+
+  //     if (currentTime >= expTime) {
+  //       console.log("🚨 Token süresi doldu, çıkış yapılıyor...");
+  //       logout();
+  //       navigate("/LoginRegister");
+  //     } else {
+  //       console.log(
+  //         "🟢 Token geçerli. Kullanıcı bilgileri API'den çekilecek..."
+  //       );
+
+  //       fetch(
+  //         "https://fe1111.projects.academy.onlyjs.com/api/v1/users/my-account",
+  //         {
+  //           headers: {
+  //             Authorization: `Bearer ${token}`,
+  //           },
+  //         }
+  //       )
+  //         .then((res) => {
+  //           console.log("🟡 API Yanıtı Status:", res.status);
+  //           return res.json();
+  //         })
+  //         .then((data) => {
+  //           console.log("✅ API Yanıtısdfsd:", data);
+
+  //           if (data.first_name && data.last_name) {
+  //             console.log(
+  //               "🟢 Kullanıcı Bilgileri Alındı:",
+  //               data.first_name,
+  //               data.last_name
+  //             );
+  //             setUser({
+  //               firstName: data.first_name,
+  //               lastName: data.last_name,
+  //             });
+  //           } else {
+  //             console.warn(
+  //               "🚨 API'den gelen yanıtta first_name ve last_name bulunamadı."
+  //             );
+  //           }
+  //         })
+  //         .catch((err) =>
+  //           console.error("❌ Kullanıcı bilgisi çekilemedi:", err)
+  //         );
+
+  //       setTimeout(() => {
+  //         console.log("⏳ Token süresi doldu, otomatik çıkış yapıldı.");
+  //         logout();
+  //         navigate("/LoginRegister");
+  //       }, expTime - currentTime);
+  //     }
+  //   }
+  // }, []);
+  const getUserData = async (accessToken: string) => {
+    try {
+      const response = await fetch(
+        "https://fe1111.projects.academy.onlyjs.com/api/v1/users/my-account",
+        {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`API isteği başarısız: ${response.status}`);
+      }
+      const data = await response.json();
+      if (data.data.first_name && data.data.last_name) {
+        useUserStore.getState().setUser({
+          firstName: data.data.first_name,
+          lastName: data.data.last_name,
+        });
+      }
+    } catch (error) {
+      console.error("Veri çekilemedi:", error);
+    }
+  };
 
   const handleLoginSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -25,6 +124,7 @@ const LoginRegister = () => {
       password: loginPassword,
       api_key: "587685",
     };
+
     try {
       const response = await fetch(
         "https://fe1111.projects.academy.onlyjs.com/api/v1/auth/login",
@@ -36,25 +136,25 @@ const LoginRegister = () => {
           },
         }
       );
-      const responseJson = (await response.json()) as {
-        access_token: string;
-        refresh_token: string;
-      };
-      console.log(responseJson);
+
+      if (!response.ok) {
+        console.error("API isteği başarısız:", response.status);
+        const errorText = await response.text();
+        console.error("API hata mesajı:", errorText);
+        return;
+      }
+
+      const responseJson = await response.json();
       localStorage.setItem("accessToken", responseJson.access_token);
       localStorage.setItem("refreshToken", responseJson.refresh_token);
-      // localStorage.setItem("user", JSON.stringify(responseJson.user));
-
-      if (response.ok) {
-        console.log("Başarıyla giriş yapıldı:", responseJson);
-      } else {
-        console.error("Giriş hatası:", responseJson);
-      }
+      getUserData(responseJson.access_token);
+      // Ana sayfaya yönlendirelim
+      navigate("/");
     } catch (error) {
       console.error("Bir hata oluştu:", error);
     }
+    console.log(firstName);
   };
-
   const handleRegisterSubmit = async (e: FormEvent) => {
     e.preventDefault();
 
@@ -67,18 +167,26 @@ const LoginRegister = () => {
       last_name: registerLastName,
     };
 
-    const response = await fetch(
-      "https://fe1111.projects.academy.onlyjs.com/api/v1/auth/register",
-      {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: {
-          "Content-Type": "application/json",
-        },
+    try {
+      const response = await fetch(
+        "https://fe1111.projects.academy.onlyjs.com/api/v1/auth/register",
+        {
+          method: "POST",
+          body: JSON.stringify(data),
+          headers: { "Content-Type": "application/json" },
+        }
+      );
+
+      if (!response.ok) {
+        console.error("Kayıt işlemi başarısız:", response.status);
+        return;
       }
-    );
-    const responseJson = await response.json();
-    console.log(responseJson);
+
+      console.log("Kayıt başarılı!");
+      setActiveTab("login");
+    } catch (error) {
+      console.error("Bir hata oluştu:", error);
+    }
   };
 
   return (
@@ -188,7 +296,6 @@ const LoginRegister = () => {
               />
             </div>
           </div>
-
           <div>
             <label
               htmlFor="registerEmail"
