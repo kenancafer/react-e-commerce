@@ -13,9 +13,10 @@ import DeliveryAddress from "./sections/address";
 import Cargo from "./sections/cargo";
 import Payment from "./sections/payment";
 import PaymentPageProducts from "./sections/paymentProducts";
+import { useUserStore } from "../../store/userStore";
 const Index = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(1);
-
+  const { firstName, lastName, email } = useUserStore();
   const toggleDropdown = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
   };
@@ -29,10 +30,11 @@ const Index = () => {
               <img src={logoSiyah} alt="Logo" />
             </Link>
             <div className="text-right">
-              <div className="font-bold lg:text-xl text-sm">İsim Soyisim</div>
-              <div className="lg:text-lg text-sm ml-5">
-                isimsoyisim@gmail.com
+              <div className="font-bold lg:text-xl text-sm">
+                {firstName?.toUpperCase()}
+                {lastName?.toUpperCase()}
               </div>
+              <div className="lg:text-lg text-sm ml-5">{email}</div>
             </div>
           </div>
           <div className="flex-grow mt-10 mx-100 p-10">

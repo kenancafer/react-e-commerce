@@ -2,6 +2,7 @@ import { useState } from "react";
 import AccountInformation from "./sections/AccountInformation";
 import Address from "./sections/Address";
 import Orders from "./sections/Orders";
+
 const Index = () => {
   const [activeTab, setActiveTab] = useState("Hesap Bilgileri");
   return (

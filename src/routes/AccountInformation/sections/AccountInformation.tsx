@@ -1,6 +1,7 @@
 import React from "react";
-
+import { useUserStore } from "../../../store/userStore";
 const AccountInformation = () => {
+  const { email, lastName, firstName } = useUserStore();
   return (
     <div className="space-y-5">
       <div className="mb-3 text-2xl font-medium">Hesap Bilgilerim</div>
@@ -13,8 +14,9 @@ const AccountInformation = () => {
           </label>
           <input
             type="text"
+            readOnly
             id="name"
-            placeholder="İsim"
+            placeholder={firstName || ""}
             className="w-full bg-gray-100  p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
@@ -24,8 +26,9 @@ const AccountInformation = () => {
           </label>
           <input
             type="text"
+            readOnly
             id="surname"
-            placeholder=" Soyisim"
+            placeholder={lastName || ""}
             className="w-full p-4 bg-gray-100  border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
@@ -62,7 +65,7 @@ const AccountInformation = () => {
           type="email"
           readOnly
           id="email"
-          placeholder="kenan@gmail.com"
+          placeholder={email || ""}
           className="w-full p-4 bg-gray-100 border border-gray-300 rounded "
         />
       </div>

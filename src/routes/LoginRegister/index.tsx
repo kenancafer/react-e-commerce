@@ -23,74 +23,6 @@ const LoginRegister = () => {
   const navigate = useNavigate();
   const { firstName } = useUserStore();
 
-  // useEffect(() => {
-  //   const token = localStorage.getItem("accessToken");
-
-  //   if (token) {
-  //     const decodedToken = decodeToken(token);
-  //     console.log("✅ Çözümlenmiş Token:", decodedToken);
-
-  //     if (!decodedToken) {
-  //       console.log("🚨 Token çözümlenemedi, çıkış yapılıyor...");
-  //       logout();
-  //       return;
-  //     }
-
-  //     const expTime = decodedToken.exp * 1000;
-  //     const currentTime = Date.now();
-
-  //     if (currentTime >= expTime) {
-  //       console.log("🚨 Token süresi doldu, çıkış yapılıyor...");
-  //       logout();
-  //       navigate("/LoginRegister");
-  //     } else {
-  //       console.log(
-  //         "🟢 Token geçerli. Kullanıcı bilgileri API'den çekilecek..."
-  //       );
-
-  //       fetch(
-  //         "https://fe1111.projects.academy.onlyjs.com/api/v1/users/my-account",
-  //         {
-  //           headers: {
-  //             Authorization: `Bearer ${token}`,
-  //           },
-  //         }
-  //       )
-  //         .then((res) => {
-  //           console.log("🟡 API Yanıtı Status:", res.status);
-  //           return res.json();
-  //         })
-  //         .then((data) => {
-  //           console.log("✅ API Yanıtısdfsd:", data);
-
-  //           if (data.first_name && data.last_name) {
-  //             console.log(
-  //               "🟢 Kullanıcı Bilgileri Alındı:",
-  //               data.first_name,
-  //               data.last_name
-  //             );
-  //             setUser({
-  //               firstName: data.first_name,
-  //               lastName: data.last_name,
-  //             });
-  //           } else {
-  //             console.warn(
-  //               "🚨 API'den gelen yanıtta first_name ve last_name bulunamadı."
-  //             );
-  //           }
-  //         })
-  //         .catch((err) =>
-  //           console.error("❌ Kullanıcı bilgisi çekilemedi:", err)
-  //         );
-
-  //       setTimeout(() => {
-  //         console.log("⏳ Token süresi doldu, otomatik çıkış yapıldı.");
-  //         logout();
-  //         navigate("/LoginRegister");
-  //       }, expTime - currentTime);
-  //     }
-  //   }
-  // }, []);
   const getUserData = async (accessToken: string) => {
     try {
       const response = await fetch(
@@ -106,10 +38,12 @@ const LoginRegister = () => {
         throw new Error(`API isteği başarısız: ${response.status}`);
       }
       const data = await response.json();
+      console.log(data.data);
       if (data.data.first_name && data.data.last_name) {
         useUserStore.getState().setUser({
           firstName: data.data.first_name,
           lastName: data.data.last_name,
+          email: data.data.email,
         });
       }
     } catch (error) {
