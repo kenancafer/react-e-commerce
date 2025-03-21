@@ -1,79 +1,24 @@
-import { useState } from "react";
+import { useUserStore } from "../../../store/userStore";
 
-interface Address {
-  title: string;
-  details: string;
-}
-
-interface DeliveryAddressProps {
-  toggleDropdown: (index: number) => void;
-}
-
-const DeliveryAddress: React.FC<DeliveryAddressProps> = ({
-  toggleDropdown,
-}) => {
-  const [addresses, setAddresses] = useState<Address[]>([
-    {
-      title: "Ev",
-      details: "Beykoz mahallesi, Beykoz, İstanbul, Türkiye",
-    },
-  ]);
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [editIndex, setEditIndex] = useState<number | null>(null);
-  const [tempTitle, setTempTitle] = useState<string>("");
-  const [tempDetails, setTempDetails] = useState<string>("");
-  const [isAddingNew, setIsAddingNew] = useState<boolean>(false);
-
-  const handleAddNewAddress = () => {
-    setIsAddingNew(true);
-    setTempTitle("");
-    setTempDetails("");
-  };
-
-  const handleSaveNewAddress = () => {
-    if (tempTitle.trim() && tempDetails.trim()) {
-      setAddresses([...addresses, { title: tempTitle, details: tempDetails }]);
-      setIsAddingNew(false);
-      setSelectedIndex(addresses.length);
-    } else {
-      alert("Adres başlığı ve detayı boş bırakılamaz!");
-    }
-  };
-
-  const handleCancelNewAddress = () => {
-    setIsAddingNew(false); //
-  };
-
-  const handleEditAddress = (index: number) => {
-    setEditIndex(index);
-    setTempTitle(addresses[index].title);
-    setTempDetails(addresses[index].details);
-  };
-
-  const handleSaveEdit = (index: number) => {
-    if (tempTitle.trim() && tempDetails.trim()) {
-      const updatedAddresses = [...addresses];
-      updatedAddresses[index] = { title: tempTitle, details: tempDetails };
-      setAddresses(updatedAddresses);
-      setEditIndex(null);
-    } else {
-      alert("Adres başlığı ve detayı boş bırakılamaz!");
-    }
-  };
-
-  const handleCancelEdit = () => {
-    setEditIndex(null);
-    setTempTitle("");
-    setTempDetails("");
-  };
-
-  const handleProceed = () => {
-    if (selectedIndex == null) {
-      alert("Lütfen bir adres seçin!");
-    } else {
-      toggleDropdown(2);
-    }
-  };
+const DeliveryAddress = ({ toggleDropdown }) => {
+  const {
+    addresses,
+    selectedIndex,
+    editIndex,
+    tempTitle,
+    tempDetails,
+    isAddingNew,
+    handleAddNewAddress,
+    handleSaveNewAddress,
+    handleEditAddress,
+    handleSaveEdit,
+    handleProceed,
+    setSelectedIndex,
+    setTempTitle,
+    setTempDetails,
+    handleCancelNewAddress,
+    handleCancelEdit,
+  } = useUserStore();
 
   return (
     <div className="container mx-auto p-4 max-w-lg">
@@ -217,7 +162,7 @@ const DeliveryAddress: React.FC<DeliveryAddressProps> = ({
 
       <div className="mt-6">
         <button
-          onClick={handleProceed}
+          onClick={() => handleProceed(toggleDropdown)}
           className={`bg-black text-white py-4 rounded w-full`}
         >
           Kargo ile Devam Et
