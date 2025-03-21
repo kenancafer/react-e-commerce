@@ -10,7 +10,8 @@ const UserMenu = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { isAuthenticated, firstName, logout } = useUserStore();
+  const { isAuthenticated, firstName, email, logout } = useUserStore();
+  console.log(firstName, email);
   const toggleMenu = () => setIsOpen((prev) => !prev);
   const handleClickOutside = (event: MouseEvent) => {
     if (
@@ -63,13 +64,13 @@ const UserMenu = () => {
       {/* Dropdown Menü */}
       {isOpen && (
         <div className="absolute top-12 right-0 mt-2 w-48 bg-white border rounded shadow-lg z-50">
-          {!isAuthenticated && (
-            <a
-              href="#"
+          {isAuthenticated && (
+            <Link
+              to="/AccountInformation"
               className="block px-4 py-2 text-gray-800 hover:bg-gray-200"
             >
               Profil
-            </a>
+            </Link>
           )}
           {}
 
