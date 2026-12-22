@@ -1,4 +1,3 @@
-import React from "react";
 import homePageBottomPic from "../../../assets/images/homepage-bottom.png";
 
 const BottomImageSection = () => {
