@@ -1,6 +1,10 @@
 import { useUserStore } from "../../../store/userStore";
 
-const DeliveryAddress = ({ toggleDropdown }) => {
+interface DeliveryAddressProps {
+  toggleDropdown: (index: number) => void;
+}
+
+const DeliveryAddress = ({ toggleDropdown }: DeliveryAddressProps) => {
   const {
     addresses,
     selectedIndex,
