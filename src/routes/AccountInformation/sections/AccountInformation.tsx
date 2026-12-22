@@ -1,4 +1,3 @@
-import React from "react";
 import { useUserStore } from "../../../store/userStore";
 const AccountInformation = () => {
   const { email, lastName, firstName } = useUserStore();
