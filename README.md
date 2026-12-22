@@ -1,50 +1,53 @@
-# React + TypeScript + Vite
+# E-Ticaret Arayüzü
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Spor gıdası satan bir mağaza için React ve TypeScript ile geliştirdiğim 14 sayfalık arayüz. Ürün verileri bir REST API'den geliyor.
 
-Currently, two official plugins are available:
+> Öğrenme projesidir. Tasarım ve API, OnlyJS Academy'ye aittir. Ödeme ekranı yalnızca arayüzdür, gerçek ödeme alınmaz.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Özellikler
 
-## Expanding the ESLint configuration
+- Kategori sayfaları, tüm ürünler ve ürün detayı
+- Ürün arama
+- Aroma ve boyut seçimine göre çalışan sepet
+- Kayıt olma ve giriş yapma
+- Hesap sayfası ve adres yönetimi
+- Üç adımlı ödeme ekranı: adres, kargo, ödeme
+- Telefon ve bilgisayara uyumlu tasarım
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Teknolojiler
 
-- Configure the top-level `parserOptions` property like this:
+| Alan | Kullandığım |
+| --- | --- |
+| Arayüz | React 18, TypeScript |
+| Yönlendirme | React Router |
+| Durum yönetimi | Zustand |
+| Tasarım | Tailwind CSS |
+| Geliştirme | Vite, ESLint |
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Kurulum
+
+```bash
+git clone https://github.com/kenancafer/react-e-commerce.git
+cd react-e-commerce
+npm install
+npm run dev
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
+Üretim derlemesi için `npm run build` komutunu çalıştırın.
 
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
+## Klasör yapısı
 
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+- `src/components`: tekrar kullanılan parçalar (menü, kartlar, alt bilgi)
+- `src/hooks`: özel React hook'ları
+- `src/routes`: sayfalar ve sayfalara ait bölümler
+- `src/store`: Zustand ile durum yönetimi
+
+## Sırada
+
+- [ ] Sepeti sayfa yenilense de saklamak
+- [ ] Sepet işlemleri için test yazmak
+- [ ] Canlı demo yayınlamak
+
+## İletişim
+
+Kenan Cafer · [kenancafer.com](https://kenancafer.com) · [LinkedIn](https://www.linkedin.com/in/kenan-cafer-620551214/)
